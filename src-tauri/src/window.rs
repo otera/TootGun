@@ -65,9 +65,14 @@ pub fn main_window(app: &AppHandle) -> Result<WebviewWindow, String> {
         .ok_or_else(|| "メインウィンドウがありません".to_owned())
 }
 
-/// 高さはそのまま、幅だけ変更する（画面幅を超えない）
+/// 高さはそのまま、幅だけ変更する（画面幅を超えず、最小幅を下回らない）。
+/// macOS ではコードからのサイズ変更に min_inner_size が効かないので、ここで下限を守る。
 pub fn set_width(app: &AppHandle, width: f64) -> Result<(), String> {
     let window = main_window(app)?;
+    // 最大化・全画面中は広げる余地がないので、ウィンドウはそのままにする
+    if window.is_maximized().unwrap_or(false) || window.is_fullscreen().unwrap_or(false) {
+        return Ok(());
+    }
     let scale = window.scale_factor().map_err(|e| e.to_string())?;
     let current = window
         .inner_size()
@@ -81,7 +86,8 @@ pub fn set_width(app: &AppHandle, width: f64) -> Result<(), String> {
     let width = match screen_width {
         Some(max) => width.min(max),
         None => width,
-    };
+    }
+    .max(MIN_WIDTH);
     window
         .set_size(LogicalSize::new(width, current.height))
         .map_err(|e| e.to_string())

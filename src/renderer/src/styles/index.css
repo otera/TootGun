@@ -262,7 +262,7 @@ body,
 
 .main-area {
   flex: 1;
-  min-width: 400px;
+  min-width: 420px;
   display: flex;
   flex-direction: column;
   overflow: hidden;

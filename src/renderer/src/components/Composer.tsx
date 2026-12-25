@@ -53,7 +53,8 @@ export default function Composer({ account, onLogout }: ComposerProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const attachments = useAttachments()
-  const history = useHistoryPanel()
+  const mainRef = useRef<HTMLDivElement>(null)
+  const history = useHistoryPanel(mainRef)
   const effect = useFireEffect(buttonRef)
   const emojis = useCustomEmojis()
   const emojiInput = useEmojiInput({
@@ -252,7 +253,7 @@ export default function Composer({ account, onLogout }: ComposerProps) {
       <SparkEffect sparks={effect.sparks} />
 
       {/* Main area */}
-      <div className="main-area">
+      <div ref={mainRef} className="main-area">
         {/* Header */}
         <div className="composer-header">
           <div className="logo-small">
