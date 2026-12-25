@@ -1,6 +1,6 @@
 {
   "name": "tootgun",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Mastodon高速投稿専用クライアント - 想いをブチ込め。",
   "scripts": {
     "dev": "tauri dev",
