@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { ImageSquare, PushPin, SignOut, Smiley } from '@phosphor-icons/react'
+import { ClockCounterClockwise, ImageSquare, PushPin, Smiley } from '@phosphor-icons/react'
+import AccountMenu from './AccountMenu'
 import HashtagPanel from './HashtagPanel'
 import SparkEffect from './SparkEffect'
 import EmojiPicker from './EmojiPicker'
@@ -259,33 +260,26 @@ export default function Composer({ account, onLogout }: ComposerProps) {
           <div className="logo-small">
             <span className="logo-text-small">TootGun</span>
           </div>
-          <div className="account-info">
+          <div className="header-actions">
             <button
-              className={`hist-btn ${history.open ? 'active' : ''}`}
+              className={`header-btn ${history.open ? 'active' : ''}`}
               onClick={history.toggle}
               title={history.open ? 'ログを閉じる' : '投稿ログを開く'}
+              aria-label="投稿ログ"
+              aria-pressed={history.open}
             >
-              LOG
+              <ClockCounterClockwise />
             </button>
             <button
-              className={`pin-btn ${alwaysOnTop ? 'active' : ''}`}
+              className={`header-btn ${alwaysOnTop ? 'active' : ''}`}
               onClick={handleToggleAlwaysOnTop}
               title={alwaysOnTop ? '最前面固定: ON' : '最前面固定: OFF'}
+              aria-label="最前面固定"
+              aria-pressed={alwaysOnTop}
             >
               <PushPin weight={alwaysOnTop ? 'fill' : 'bold'} />
             </button>
-            <img
-              src={account.avatar}
-              alt={account.display_name}
-              className="avatar"
-              title={`@${account.acct}`}
-              onError={(e) => {
-                ;(e.target as HTMLImageElement).style.display = 'none'
-              }}
-            />
-            <button className="logout-btn" onClick={onLogout} title="ログアウト">
-              <SignOut /> ログアウト
-            </button>
+            <AccountMenu account={account} onLogout={onLogout} />
           </div>
         </div>
 

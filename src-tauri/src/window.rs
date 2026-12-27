@@ -38,7 +38,9 @@ pub fn create_main_window(app: &AppHandle) -> tauri::Result<()> {
     #[cfg(target_os = "macos")]
     let builder = builder
         .title_bar_style(tauri::TitleBarStyle::Overlay)
-        .hidden_title(true);
+        .hidden_title(true)
+        // ヘッダー（高さ 44px）の縦中央に揃える
+        .traffic_light_position(tauri::LogicalPosition::new(14.0, 24.0));
 
     let window = builder.build()?;
 

@@ -79,7 +79,7 @@ const api: TootGunAPI = {
 /** ドラッグでウィンドウを動かせる場所 */
 const DRAG_REGIONS = '.settings-screen, .composer-header, .history-panel-header'
 const NO_DRAG_REGIONS =
-  'button, input, textarea, select, a, .settings-form, .oauth-waiting, .account-info, .pin-btn, .logout-btn, .history-close-btn, .hist-btn'
+  'button, input, textarea, select, a, .settings-form, .oauth-waiting, .header-actions, .history-close-btn'
 
 /**
  * タイトルバーを隠しているので、ドラッグできる場所でのマウス操作をウィンドウ移動に変換する。
